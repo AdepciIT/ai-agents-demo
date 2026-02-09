@@ -1,6 +1,7 @@
 # Adepci IT 2026 - AI Agents Demo
 
 Projekt prezentowany podczas konferencji **Adepci IT 2026**, pokazujący możliwości budowy agentów AI przy użyciu frameworka ADK.
+Ten projekt stanowi bardzo prosty przykład implementacji agentów AI stworzony w celach edukacyjnych.
 
 ## Wymagania wstępne
 
@@ -12,8 +13,8 @@ Projekt prezentowany podczas konferencji **Adepci IT 2026**, pokazujący możliw
 ### 1. Pobranie projektu
 Skopiuj repozytorium na swój komputer:
 ```bash
-git clone https://github.com/Szymon-W/ai-agent.git
-cd ai-agent
+git clone https://github.com/AdepciIT/ai-agents-demo.git
+cd ai-agents-demo
 ```
 *Jeśli pobrałeś projekt jako plik ZIP, wypakuj go i przejdź do powstałego folderu w terminalu.*
 
@@ -84,3 +85,28 @@ Jeśli chcesz przetestować inny model (np. `llama3.1`):
 1. Pobierz go komendą `ollama run <nazwa_modelu>`.
 2. Zmień wartość `OLLAMA_MODEL` w pliku `.env` na odpowiednią nazwę (np. `ollama_chat/llama3.1`).
 3. Pamiętaj, że model musi posiadać możliwość uruchamiania narzędzi ("tools").
+
+## Jak działają agenci?
+
+W tym projekcie wykorzystujemy framework **ADK**, który pozwala na tworzenie inteligentnych agentów. Agent to nie tylko model językowy (LLM), ale zestaw instrukcji, narzędzi i pamięci.
+
+### Kluczowe pojęcia:
+
+1.  **Agent**: Samodzielna jednostka, która ma przypisane konkretne zadanie (np. `attractions_agent` szuka tylko atrakcji). Posiada on tzw. **System Prompt** (instrukcję), która definiuje jego osobowość i zasady działania.
+2.  **Narzędzia (Tools)**: Funkcje w Pythonie, które agent może "wywołać". Dzięki nim model może pobierać dane z zewnątrz (np. pogodę, ceny lotów) lub wykonywać akcje (np. wysłanie e-maila).
+3.  **Sequential Agent**: Specjalny typ agenta, który zarządza innymi agentami. Uruchamia on sub-agentów w określonej kolejności, przekazując wyniki pracy jednego agenta do drugiego.
+
+### Przykład przepływu w Travel Planner:
+1.  **Użytkownik** prosi o plan wycieczki do Paryża.
+2.  **Root Agent** (Główny) uruchamia najpierw **Attractions Agent**.
+3.  **Attractions Agent** widzi, że musi sprawdzić pogodę, więc wywołuje `weather_tool`.
+4.  Po otrzymaniu pogody, **Attractions Agent** generuje listę atrakcji.
+5.  Wynik (atrakcje) trafia do **Planning Agent**, który na ich podstawie tworzy końcowy, ładnie sformatowany plan podróży.
+
+### Przykład przepływu w E-commerce Agent:
+1.  **Użytkownik** pyta o dostępne produkty (np. "What can I buy here?").
+2.  **E-commerce Agent** używa narzędzia `get_products`, aby pobrać aktualną listę z katalogu produktów.
+3.  **Użytkownik** decyduje się na zakup i podaje nazwę przedmiotu.
+4.  **E-commerce Agent** wywołuje narzędzie `make_order`, które tworzy nowe zamówienie, nadaje mu unikalny identyfikator (ID) oraz losuje status przesyłki.
+5.  **Użytkownik** chce sprawdzić, co dzieje się z jego paczką, podając ID zamówienia.
+6.  **E-commerce Agent** używa `get_order_status`, aby sprawdzić i podać aktualny status zamówienia (np. "Wysłano" lub "Dostarczono").
