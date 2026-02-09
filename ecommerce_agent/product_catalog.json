@@ -1,0 +1,32 @@
+{
+    "laptop": {
+        "id": "prod_001",
+        "name": "High-Performance Laptop",
+        "description": "A powerful laptop for all your computing needs.",
+        "price": 1200.00
+    },
+    "smartphone": {
+        "id": "prod_002",
+        "name": "Latest Smartphone",
+        "description": "The newest smartphone with a stunning display and camera.",
+        "price": 800.00
+    },
+    "headphones": {
+        "id": "prod_003",
+        "name": "Wireless Noise-Cancelling Headphones",
+        "description": "Experience crystal-clear audio with these comfortable headphones.",
+        "price": 250.00
+    },
+    "mouse": {
+        "id": "prod_004",
+        "name": "Ergonomic Wireless Mouse",
+        "description": "An ergonomic mouse for smooth and comfortable clicking.",
+        "price": 50.00
+    },
+    "keyboard": {
+        "id": "prod_005",
+        "name": "Mechanical Gaming Keyboard",
+        "description": "A mechanical keyboard with RGB backlighting and tactile switches.",
+        "price": 120.00
+    }
+}

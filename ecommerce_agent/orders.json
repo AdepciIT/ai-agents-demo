@@ -1,0 +1,20 @@
+{
+    "f85ceaa1": {
+        "item_name": "High-Performance Laptop",
+        "price": 1200.0,
+        "status": "Shipped",
+        "order_id": "f85ceaa1"
+    },
+    "5cab6391": {
+        "item_name": "Mechanical Gaming Keyboard",
+        "price": 120.0,
+        "status": "Processing",
+        "order_id": "5cab6391"
+    },
+    "950b1da4": {
+        "item_name": "Wireless Noise-Cancelling Headphones",
+        "price": 250.0,
+        "status": "Cancelled",
+        "order_id": "950b1da4"
+    }
+}
